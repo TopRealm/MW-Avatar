@@ -12,6 +12,9 @@
 	"ExtensionMessagesFiles": {
 		"AvatarAlias": "Avatar.alias.php"
 	},
+	"requires": {
+    "MediaWiki": ">= 1.47.0"
+	},
 	"MessagesDirs": {
 		"Avatar": [
 			"i18n"
