@@ -8,6 +8,54 @@ This extension is a modified version of [MediaWiki:Avatar](https://www.mediawiki
 
 The configuration is fully compatible with Avatar
 
+## ⚠️ 上游同步（维护者必读）
+
+> [!IMPORTANT]
+> 本仓库的**活跃同步源是 [ajdgg/OOUI-Avatar](https://github.com/ajdgg/OOUI-Avatar) 的 `main` 分支**（适配 MW 1.47）。fork 父仓库 [nbdd0121/MW-Avatar](https://github.com/nbdd0121/MW-Avatar) 自 2022 年起停更，仅作历史溯源，**不要**从它同步。
+
+**Lineage**：nbdd0121/MW-Avatar →（copy/paste 快照，非 fork）→ ajdgg/OOUI-Avatar → 本仓库。两库历史已通过合流合并 [#5](https://github.com/TopRealm/MW-Avatar/pull/5) 建立共同祖先，此后同步均为正常三方合并，**无需** `--allow-unrelated-histories`。
+
+### 一次性配置（新克隆时）
+
+```powershell
+git remote add ajdgg https://github.com/ajdgg/OOUI-Avatar.git
+```
+
+### 例行同步（master 分支）
+
+```powershell
+git switch master
+git pull origin master      # 对齐本仓库远端
+git fetch ajdgg             # 拉取活跃维护源
+git merge ajdgg/main        # 正常三方合并
+git push origin master
+```
+
+推送前建议验证：PHP `php -l`、JS `node --check`、JSON 解析。
+
+### 出现冲突时
+
+仅在双方修改同一处时发生。编辑冲突文件后：
+
+```powershell
+git add -A
+git commit                  # 完成合并提交后再推送
+```
+
+### 走 PR 审阅（团队协作）
+
+```powershell
+git switch -c sync/ajdgg-YYYYMMDD master
+git fetch ajdgg; git merge ajdgg/main
+git push -u origin sync/ajdgg-YYYYMMDD
+gh pr create --repo TopRealm/MW-Avatar --base master --title "sync: 同步 ajdgg/OOUI-Avatar"
+```
+
+> [!WARNING]
+> - `gh pr create` 必须显式 `--repo TopRealm/MW-Avatar`，否则会默认指向 fork 父仓库 nbdd0121 而失败。
+> - **禁止** cherry-pick/重放式同步（会丢失合并基础、导致丢修），**禁止** force-push master。
+> - 本仓库独有改动照常提交即可，同步合并会自动保留。
+> - 若 ajdgg/main 未来适配更高 MW 版本，先确认站点版本再合并。
 
 <!-- Yet another avatar architecture for MediaWiki
 
