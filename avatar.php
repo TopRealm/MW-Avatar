@@ -1,4 +1,6 @@
 <?php
+
+use MediaWiki\PHPVersionCheck;
 // For some configurations, extensions are symbolic linked
 // This is the workaround for ../..
 $dir = dirname(dirname(dirname($_SERVER['SCRIPT_FILENAME'])));
@@ -9,7 +11,7 @@ chdir($dir);
 
 // Start up MediaWiki
 require_once 'includes/PHPVersionCheck.php';
-wfEntryPointCheck('avatar.php');
+(new PHPVersionCheck())->run();
 
 require 'includes/WebStart.php';
 
@@ -60,7 +62,7 @@ if ($path === null) {
 	$response->header('Location: ' . $wgDefaultAvatar);
 
 	$mediawiki = new MediaWiki();
-	$mediawiki->doPostOutputShutdown('fast');
+	$mediawiki->doPostOutputShutdown();
 	exit;
 }
 
@@ -121,4 +123,4 @@ default:
 }
 
 $mediawiki = new MediaWiki();
-$mediawiki->doPostOutputShutdown('fast');
+$mediawiki->doPostOutputShutdown();

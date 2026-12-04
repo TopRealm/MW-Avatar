@@ -56,12 +56,11 @@ class Hooks {
 		}
 	}
 
-	public static function onBaseTemplateToolbox(\BaseTemplate &$baseTemplate, array &$toolbox) {
-		if (isset($baseTemplate->data['nav_urls']['viewavatar'])
-			&& $baseTemplate->data['nav_urls']['viewavatar']) {
-			$toolbox['viewavatar'] = $baseTemplate->data['nav_urls']['viewavatar'];
-			$toolbox['viewavatar']['id'] = 't-viewavatar';
-		}
+	public static function onSkinBuildSidebar( Skin $skin, &$bar ) {
+		$bar['navigation'][] = [
+				'text'  => wfMessage('sidebar-viewavatar')->text(),
+				'href'  => \SpecialPage::getTitleFor("UploadAvatar")->getLinkURL(),
+		];
 	}
 
 	public static function onSetup() {

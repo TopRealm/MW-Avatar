@@ -1,10 +1,9 @@
 <script>
 const { CdxButton, CdxIcon, CdxMessage } = require( '../codex.js' );
 const icons = require( './icons.json');
+const upload = require("../assets/upload.js");
 
-const upload = require("ext.avatar.upload");
-
-module.exports = exports = {
+module.exports = {
     name: 'SpecialUpload',
     components: { 
         CdxButton,
@@ -55,7 +54,7 @@ module.exports = exports = {
 			if ( this.msgShow !== msgboxshow ) this.msgShow = msgboxshow;
 		}
 	}
-}
+};
 </script>
 
 <template>
@@ -73,7 +72,7 @@ module.exports = exports = {
 		</cdx-button>
         <i style="margin: 0 1rem;"></i>
         <div id="avatar-presentation">
-            <img class="current-avatar" :alt="$i18n('uploadavatar-nofile').text()" :src=" mw.config.get('wgScriptPath') + '/extensions/Avatar/avatar.php?user=' + mw.user.id() + '&amp;res=original&amp;nocache&amp;ver=' + Math.floor(Date.now() / 1000).toString(16)" />
+            <img class="current-avatar" :alt="$i18n('uploadavatar-nofile').text()" :src=" mw.config.get('wgScriptPath') + '/extensions/Avatar/avatar.php?user=' + mw.user.id() + '&res=original&nocache&expanded_avatar=1&ver=' + Math.floor(Date.now() / 1000).toString(16)" />
             <span>{{ $i18n('uploadavatar-nofile').text() }}</span>
         </div>
     </div>
