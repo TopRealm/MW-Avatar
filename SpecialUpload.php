@@ -27,7 +27,7 @@ class SpecialUpload extends \SpecialPage {
 
 		global $wgMaxAvatarResolution;
 		$this->getOutput()->addJsConfigVars('wgMaxAvatarResolution', $wgMaxAvatarResolution);
-		$this->getOutput()->addModules('ext.avatar.uploadapp');
+		$this->getOutput()->addModules('ext.avatar.upload');
 
 		if ($request->wasPosted()) {
 			$this->processUpload();

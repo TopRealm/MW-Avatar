@@ -2,6 +2,7 @@
 namespace Avatar;
 
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Html\FormOptions;
 
 
 class SpecialView extends \SpecialPage {
@@ -32,7 +33,7 @@ class SpecialView extends \SpecialPage {
 		$this->outputHeader();
 
 		// Parse options
-		$opt = new \FormOptions;
+		$opt = new FormOptions;
 		$opt->add('user', '');
 		$opt->add('delete', '');
 		$opt->add('reason', '');
@@ -99,7 +100,7 @@ class SpecialView extends \SpecialPage {
 		}
 
 		$this->getOutput()->addModules(array('mediawiki.userSuggest'));
-		$this->getOutput()->addModules('ext.avatar.viewapp');
+		$this->getOutput()->addModules('ext.avatar.view');
 
 		if (!$opt->getValue('delete')) {
 			$this -> showInterface($user, $users, $canDoAdmin, $haveAvatar, $userObj, $userExists);
