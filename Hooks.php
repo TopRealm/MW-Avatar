@@ -56,13 +56,6 @@ class Hooks {
 		}
 	}
 
-	public static function onSkinBuildSidebar( Skin $skin, &$bar ) {
-		$bar['navigation'][] = [
-				'text'  => wfMessage('sidebar-viewavatar')->text(),
-				'href'  => \SpecialPage::getTitleFor("UploadAvatar")->getLinkURL(),
-		];
-	}
-
 	public static function onSetup() {
 		global $wgAvatarUploadPath, $wgAvatarUploadDirectory;
 

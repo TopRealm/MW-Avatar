@@ -22,7 +22,6 @@
 	},
 	"Hooks": {
 		"GetPreferences": "Avatar\\Hooks::onGetPreferences",
-		"SkinBuildSidebar": "Avatar\\Hooks::onSkinBuildSidebar",
 		"SidebarBeforeOutput": "Avatar\\Hooks::onSidebarBeforeOutput",
 		"ParserFirstCallInit": "Avatar\\AvatarHooks::onParserFirstCallInit",
 		"BeforePageDisplay": "Avatar\\Hooks::onBeforePageDisplay"
