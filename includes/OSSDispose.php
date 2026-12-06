@@ -1,6 +1,5 @@
 <?php
 namespace Avatar;
-require 'vendor/autoload.php';
 
 use MediaWiki\MediaWikiServices;
 
